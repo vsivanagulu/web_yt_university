@@ -1,0 +1,5 @@
+{
+  "name": "Final-1-university",
+  "description": "A responsive landing page for a 1-day hands-on workshop on Embedded IoT using STM32F4, built with React and Tailwind CSS.",
+  "requestFramePermissions": []
+}
