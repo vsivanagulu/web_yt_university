@@ -1,8 +1,4 @@
 
-
-
-
-
 import React, { useState, FormEvent } from 'react';
 import { NavProps } from '../../types';
 import Navbar from '../../Navbar';

@@ -2,6 +2,7 @@
 import React, { useState, FormEvent } from 'react';
 import { NavProps } from './types';
 import Navbar from './Navbar';
+import UnivFooter from './University/UnivFooter';
 
 const FormField: React.FC<{ label: string; name: string; type?: string; value: string; onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void; error?: string; required?: boolean, isTextArea?: boolean }> = ({ label, name, type = 'text', value, onChange, error, required, isTextArea }) => (
     <div>
@@ -78,12 +79,12 @@ const Contact: React.FC<NavProps> = (props) => {
     };
 
     return (
-        <div className="bg-white text-[#333333] leading-relaxed">
+        <div className="bg-white text-[#333333] leading-relaxed flex flex-col min-h-screen">
             <Navbar {...props} currentPage="contact" />
 
             {/* Hero Section */}
             <section className="bg-[linear-gradient(135deg,_#1a237e_0%,_#0d47a1_50%,_#00acc1_100%)] text-white py-20 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20320%22%3E%3Cpath%20fill%3D%22rgba(255%2C255%2C255%2C0.05)%22%20d%3D%22M0%2C96L48%2C112C96%2C128%2C192%2C160%2C288%2C160C384%2C160%2C480%2C128%2C576%2C128C672%2C128%2C768%2C160%2C864%2C165.3C960%2C171%2C1056%2C149%2C1152%2C133.3C1248%2C117%2C1344%2C107%2C1392%2C101.3L1440%2C96L1440%2C320L1392%2C320C1344%2C320%2C1248%2C320%2C1152%2C320C1056%2C320%2C960%2C320%2C864%2C320C768%2C320%2C672%2C320%2C576%2C320C480%2C320%2C384%2C320%2C288%2C320C192%2C320%2C96%2C320%2C48%2C320L0%2C320Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E')] bg-cover bg-bottom opacity-30"></div>
+                <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20320%22%3E%3Cpath%20fill%3D%22rgba(255%2C255%2C255%2C0.05)%22%20d%3D%22M0%2C96L48%2C112C96%2C128%2C192%2C160%2C288%2C160C384%2C160%2C480%2C128%2C576%2C128C672%2C128%2C768%2C160%2C864%2C165.3C960%2C171%2C1056%2C149%2C1152%2C133.3C1248%2C117%2C1344%2C107%2C1392%2C101.3L1440%2C96L1440%2C320L1392%2C320C1344%2C320%2C1248%2C320%2C1152%2C320C1056%2C320%2C960%2C320%2C864%2C320C768%2C320%2C672%2C320%2C576%2C320C480%2C320%2C384%2C320%2C288%2C320%2C192%2C320%2C96%2C320%2C48%2C320L0%2C320Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E')] bg-cover bg-bottom opacity-30"></div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
                     <h1 className="text-4xl md:text-5xl font-bold">Get In Touch</h1>
                     <p className="text-xl md:text-2xl opacity-90 mt-4 max-w-3xl mx-auto">We'd love to hear from you. Reach out with any questions, partnership proposals, or workshop inquiries.</p>
@@ -91,7 +92,7 @@ const Contact: React.FC<NavProps> = (props) => {
             </section>
             
             {/* Main Content */}
-            <main className="py-20 bg-[#f5f5f5]">
+            <main className="py-20 bg-[#f5f5f5] flex-grow">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
                     <div className="bg-white p-8 rounded-2xl shadow-lg">
                         <h2 className="text-3xl font-bold text-[#1a237e] mb-6">Contact Information</h2>
@@ -156,23 +157,7 @@ const Contact: React.FC<NavProps> = (props) => {
                 </div>
             </main>
             
-            {/* Footer */}
-            <footer className="bg-[#1a237e] text-white pt-12 pb-6 px-4 sm:px-6 lg:px-8">
-                <div className="max-w-7xl mx-auto">
-                    <div className="text-center">
-                        <h3 className="text-2xl font-bold mb-4 flex items-center justify-center gap-2 text-[#26c6da]"><i className="fas fa-microchip"></i>YoctoTutor</h3>
-                        <p className="opacity-90 leading-relaxed max-w-2xl mx-auto">Empowering engineers with cutting-edge embedded systems and IoT training.</p>
-                        <div className="flex gap-4 mt-6 justify-center">
-                            <a href="#" aria-label="Facebook" className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center transition-all hover:bg-[#00acc1] hover:-translate-y-1"><i className="fab fa-facebook-f"></i></a>
-                            <a href="#" aria-label="Twitter" className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center transition-all hover:bg-[#00acc1] hover:-translate-y-1"><i className="fab fa-twitter"></i></a>
-                            <a href="#" aria-label="LinkedIn" className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center transition-all hover:bg-[#00acc1] hover:-translate-y-1"><i className="fab fa-linkedin-in"></i></a>
-                        </div>
-                    </div>
-                    <div className="pt-8 mt-8 border-t border-white/10 text-center text-sm opacity-80">
-                        <p>&copy; {new Date().getFullYear()} YoctoTutor. All rights reserved.</p>
-                    </div>
-                </div>
-            </footer>
+            <UnivFooter />
         </div>
     );
 };

@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { NavProps, Page } from './types';
 
@@ -6,6 +5,7 @@ import { NavProps, Page } from './types';
 interface NavMenuItem {
     label: string;
     page?: Page;
+    href?: string; // Added to support external links
     action?: () => void;
     children?: NavMenuItem[];
     description?: string; // Added for rich content in mega menu
@@ -129,7 +129,8 @@ const Navbar: React.FC<NavbarProps> = (props) => {
                 }
             ]
         },
-        { label: 'Blogs', parentPage: 'blogs', action: onNavigateToBlogs },
+        { label: 'Blogs', parentPage: 'blogs', href: 'https://yoctotutor.com/blogs/univ' },
+        { label: 'Certificate', parentPage: 'certificate', href: 'https://yoctotutor.com/certificate' },
         { label: 'About Us', parentPage: 'about', action: onNavigateToAbout },
         { label: 'Contact', parentPage: 'contact', action: onNavigateToContact },
     ];
@@ -278,6 +279,19 @@ const Navbar: React.FC<NavbarProps> = (props) => {
                       </div>
                     );
                   } else {
+                    if (item.href) {
+                      return (
+                        <a 
+                          key={item.label} 
+                          href={item.href} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className={`${baseClasses} ${inactiveClasses}`}
+                        >
+                          {item.label}
+                        </a>
+                      );
+                    }
                     return (
                       <button key={item.label} onClick={item.action} className={`${baseClasses} ${isCurrent ? activeClasses : inactiveClasses}`}>
                         {item.label}
@@ -401,6 +415,20 @@ const Navbar: React.FC<NavbarProps> = (props) => {
                   </div>
                 );
               } else {
+                if (item.href) {
+                  return (
+                    <a 
+                      key={item.label} 
+                      href={item.href} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="block w-full text-left px-3 py-3 rounded-md text-lg font-bold text-slate-700 hover:text-teal-600 hover:bg-slate-50"
+                    >
+                      {item.label}
+                    </a>
+                  );
+                }
                 return (
                   <button
                     key={item.label}
