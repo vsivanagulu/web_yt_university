@@ -130,6 +130,7 @@ const Navbar: React.FC<NavbarProps> = (props) => {
             ]
         },
         { label: 'Blogs', parentPage: 'blogs', href: 'https://yoctotutor.com/blogs/univ' },
+        { label: 'Hardware', parentPage: 'hardware', href: 'https://yoctotutor.com/hardware' },
         { label: 'Certificate', parentPage: 'certificate', href: 'https://yoctotutor.com/certificate' },
         { label: 'About Us', parentPage: 'about', action: onNavigateToAbout },
         { label: 'Contact', parentPage: 'contact', action: onNavigateToContact },
