@@ -31,16 +31,6 @@ interface Benefit {
     icon: string;
     text: string;
 }
-interface PricingTier {
-    title: string;
-    description: string;
-    originalPrice: number;
-    discountedPrice: number;
-    savingsPercentage: number;
-    features: string[];
-    isPopular?: boolean;
-    badge?: string;
-}
 interface Testimonial {
     name: string;
     role: string;
@@ -103,12 +93,6 @@ const WORKSHOP_BENEFITS: Benefit[] = [
     { icon: 'fas fa-user-graduate', text: 'Expert guidance on debugging multi-threaded wireless systems' },
     { icon: 'fas fa-project-diagram', text: 'Build a portfolio with a sophisticated low-power RTOS project' },
     { icon: 'fas fa-rocket', text: 'Accelerate your career in the competitive wearables and IoT markets' },
-];
-
-const PRICING_TIERS: PricingTier[] = [
-    { title: 'Early Bird', description: 'Early Bird Special', originalPrice: 7999, discountedPrice: 1999, savingsPercentage: 75, features: ['Full 1-day workshop', 'Course materials and code examples', 'Certificate of completion', 'Welcome kit with resources'], badge: 'Limited Slots' },
-    { title: 'Standard', description: 'Standard Registration', originalPrice: 9999, discountedPrice: 2499, savingsPercentage: 75, features: ['Full 1-day workshop', 'Course materials and code examples', 'Certificate of completion', 'Welcome kit with resources', 'Lifetime access to workshop recordings', 'Email support for 1 month'], isPopular: true, badge: 'Most Popular' },
-    { title: 'Premium', description: 'Premium Package', originalPrice: 12999, discountedPrice: 2999, savingsPercentage: 77, features: ['Full 1-day workshop', 'Course materials and code examples', 'Certificate of completion', 'Welcome kit with resources', 'Lifetime access to workshop recordings', 'Email support for 6 months', 'One-on-one mentoring session (1 hour)', 'Additional advanced topics resources', 'Priority access to future workshops'], badge: 'Premium' },
 ];
 
 const TESTIMONIALS: Testimonial[] = [
@@ -426,81 +410,6 @@ const Benefits: React.FC = () => {
     );
 };
 
-const PricingCard: React.FC<{ tier: PricingTier }> = ({ tier }) => {
-    const handleScrollClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-        e.preventDefault();
-        const href = e.currentTarget.getAttribute('href');
-        if (!href) return;
-        
-        const targetElement = document.querySelector(href);
-        if (targetElement) {
-            const navbarHeight = document.querySelector('nav')?.offsetHeight || 80;
-            const elementPosition = (targetElement as HTMLElement).offsetTop;
-            const offsetPosition = elementPosition - navbarHeight;
-
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth',
-            });
-        }
-    };
-
-    return (
-        <div className={`bg-white border-2 rounded-2xl p-8 text-center transition-all duration-300 relative overflow-hidden ${tier.isPopular ? 'border-[#00acc1] shadow-2xl scale-105' : 'border-gray-200 hover:shadow-xl hover:-translate-y-2'}`}>
-            {tier.badge && (
-                <div className={`absolute top-5 -right-8 text-white text-xs font-bold px-8 py-1 transform rotate-45 ${tier.isPopular ? 'bg-[linear-gradient(135deg,_#1a237e_0%,_#0d47a1_50%,_#00acc1_100%)]' : 'bg-[linear-gradient(135deg,_#ff6f00_0%,_#ffa726_100%)]'}`}>
-                    {tier.badge}
-                </div>
-            )}
-            <h3 className="text-xl font-bold text-[#0d47a1] mb-2">{tier.title}</h3>
-            <p className="text-gray-500 text-sm mb-4">{tier.description}</p>
-            <p className="text-lg text-gray-400 line-through">₹{tier.originalPrice.toLocaleString()}</p>
-            <p className="text-5xl font-bold text-[#ff6f00] mb-4">
-                <span className="text-3xl align-super">₹</span>{tier.discountedPrice.toLocaleString()}
-            </p>
-            <div className={`p-4 rounded-xl mb-6 text-white ${tier.isPopular ? 'bg-[linear-gradient(135deg,_#ff6f00_0%,_#ffa726_100%)]' : 'bg-gradient-to-r from-green-500 to-green-400'}`}>
-                <p className="text-lg font-bold tracking-wider">SAVE {tier.savingsPercentage}%</p>
-                <p className="text-sm opacity-95">You Save ₹{(tier.originalPrice - tier.discountedPrice).toLocaleString()}</p>
-            </div>
-            <ul className="text-left space-y-4 mb-8">
-                {tier.features.map((feature, index) => (
-                    <li key={index} className="flex items-start gap-3 text-[#333333]">
-                        <i className="fas fa-check-circle text-[#00acc1] mt-1 flex-shrink-0"></i>
-                        <span>{feature}</span>
-                    </li>
-                ))}
-            </ul>
-            <a href="#contact" onClick={handleScrollClick} className="w-full inline-block text-white font-bold py-3 px-6 rounded-full bg-[linear-gradient(135deg,_#1a237e_0%,_#0d47a1_50%,_#00acc1_100%)] hover:shadow-md hover:-translate-y-0.5 transition-transform">
-                Register Now
-            </a>
-        </div>
-    );
-};
-const Pricing: React.FC = () => {
-    return (
-        <section id="pricing" className="py-20 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <SectionHeader 
-                    title={<span>Workshop Pricing <span className="animate-pulse">🔥</span></span>}
-                    subtitle="Choose the perfect package for your learning journey - Limited time discounts!"
-                />
-                <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto items-center">
-                    {PRICING_TIERS.map((tier, index) => (
-                        <PricingCard key={index} tier={tier} />
-                    ))}
-                </div>
-                 <div className="text-center mt-12 p-8 bg-[linear-gradient(135deg,_rgba(255,111,0,0.1)_0%,_rgba(0,172,193,0.1)_100%)] rounded-xl border-2 border-[#ff6f00] text-[#333333] max-w-4xl mx-auto">
-                    <p className="text-lg leading-relaxed">
-                        <strong className="text-[#ff6f00] text-xl">⏰ Limited Time Offer!</strong> Prices valid until December 31, 2025 or until slots are full. Register now to lock in your discounted rate!
-                        <br /><br />
-                        <span className="text-sm"><strong>Note:</strong> GST extra | Group discounts available | Hardware not included | All prices in INR</span>
-                    </p>
-                </div>
-            </div>
-        </section>
-    );
-};
-
 const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({ testimonial }) => {
     const initials = testimonial.name.split(' ').map(n => n[0]).join('');
     return (
@@ -653,14 +562,16 @@ const CtaBlock: React.FC = () => {
                     <div className="grid md:grid-cols-2 gap-12 items-center">
                         <div className="flex justify-center">
                             <div className="bg-white/10 backdrop-blur-md border-2 border-white/20 rounded-2xl p-8 shadow-lg text-center">
-                                <div className="w-full h-64 bg-white/15 rounded-xl flex items-center justify-center text-8xl mb-4 shadow-inner">🚀</div>
-                                <div className="text-lg font-semibold opacity-95 text-white">NXP FRDM-MCXA344</div>
+                                <div className="w-full h-64 bg-white/15 rounded-xl flex items-center justify-center mb-4 shadow-inner overflow-hidden">
+                                  <img src="https://developer.qualcomm.com/sites/default/files/editor-media/qualcomm-robotics-rb5-platform-pr-image_0.png" alt="Qualcomm QCC74x Dev Kit" className="w-full h-full object-contain p-2" />
+                                </div>
+                                <div className="text-lg font-semibold opacity-95 text-white">Qualcomm QCC74x Dev Kit</div>
                             </div>
                         </div>
                         <div className="text-white text-center md:text-left">
-                            <h2 className="text-4xl font-bold mb-4">Ready to Build Secure RTOS Systems?</h2>
+                            <h2 className="text-4xl font-bold mb-4">Ready to Master RTOS?</h2>
                             <p className="text-xl mb-8 opacity-95">
-                                Elevate your skills by learning to build complex, secure, multi-threaded embedded systems. Limited seats available for this advanced workshop!
+                                Elevate your skills by learning to build complex, low-power multi-threaded embedded systems. Limited seats available for this advanced workshop!
                             </p>
                             <a href="#contact" onClick={handleScrollClick} className="inline-block text-white font-bold text-lg py-4 px-12 rounded-full bg-[linear-gradient(135deg,_#ff6f00_0%,_#ffa726_100%)] shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all">
                                 Register Now <i className="fas fa-arrow-right ml-2"></i>
@@ -862,7 +773,7 @@ const Footer: React.FC = () => {
             <div className="max-w-7xl mx-auto">
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
                     <div className="md:col-span-2 lg:col-span-1">
-                        <h3 className="text-2xl font-bold mb-4 flex items-center gap-2 text-[#26c6da]"><i className="fas fa-microchip"></i>YoctoTutor</h3>
+                        <h3 className="text-2xl font-bold mb-4 flex items-center justify-center gap-2 text-[#26c6da]"><i className="fas fa-microchip"></i>YoctoTutor</h3>
                         <p className="opacity-90 leading-relaxed">Empowering engineers with cutting-edge embedded systems and IoT training. Building the next generation of embedded systems professionals.</p>
                         <div className="flex gap-4 mt-6">
                             {socialLinks.map(link => (
@@ -886,10 +797,10 @@ const Footer: React.FC = () => {
 // --- Component Definitions End ---
 
 
-const RtosFrdmMcxa344Workshop: React.FC<NavProps> = (props) => {
+const RtosQcc74xWorkshop: React.FC<NavProps> = (props) => {
   return (
     <div className="bg-[#f5f5f5] text-[#333333] leading-relaxed">
-      <Navbar {...props} currentPage="rtos-frdm-mcxa344-workshop" />
+      <Navbar {...props} currentPage="rtos-qcc74x-workshop" />
       <main>
         <Hero />
         <About />
@@ -897,7 +808,6 @@ const RtosFrdmMcxa344Workshop: React.FC<NavProps> = (props) => {
         <Projects />
         <Benefits />
         <Prerequisites />
-        <Pricing />
         <Testimonials />
         <CtaBlock />
         <Faq />
@@ -908,4 +818,4 @@ const RtosFrdmMcxa344Workshop: React.FC<NavProps> = (props) => {
   );
 };
 
-export default RtosFrdmMcxa344Workshop;
+export default RtosQcc74xWorkshop;

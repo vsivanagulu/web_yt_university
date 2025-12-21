@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useCallback, useRef, FormEvent } from 'react';
 import { NavProps } from '../../../types';
 import Navbar from '../../../Navbar';
+import UnivFooter from '../../UnivFooter';
 
 // --- TYPES START ---
 interface NavLink {
@@ -35,16 +36,6 @@ interface Benefit {
     icon: string;
     text: string;
 }
-interface PricingTier {
-    title: string;
-    description: string;
-    originalPrice: number;
-    discountedPrice: number;
-    savingsPercentage: number;
-    features: string[];
-    isPopular?: boolean;
-    badge?: string;
-}
 interface Testimonial {
     name: string;
     role: string;
@@ -66,7 +57,6 @@ const NAV_LINKS: NavLink[] = [
   { href: '#syllabus', label: 'Syllabus' },
   { href: '#projects', label: 'Projects' },
   { href: '#benefits', label: 'Benefits' },
-  { href: '#pricing', label: 'Pricing' },
   { href: '#testimonials', label: 'Testimonials' },
   { href: '#faq', label: 'FAQ' },
 ];
@@ -118,14 +108,8 @@ const WORKSHOP_BENEFITS: Benefit[] = [
     { icon: 'fas fa-users', text: 'Networking opportunities with peers and experts' },
 ];
 
-const PRICING_TIERS: PricingTier[] = [
-    { title: 'Early Bird', description: 'Early Bird Special', originalPrice: 5999, discountedPrice: 999, savingsPercentage: 83, features: ['Full 1-day workshop', 'Course materials and code examples', 'Certificate of completion', 'Welcome kit with STM32F4 resources'], badge: 'Limited Slots' },
-    { title: 'Standard', description: 'Standard Registration', originalPrice: 7999, discountedPrice: 1499, savingsPercentage: 81, features: ['Full 1-day workshop', 'Course materials and code examples', 'Certificate of completion', 'Welcome kit with STM32F4 resources', 'Lifetime access to workshop recordings', 'Email support for 1 month'], isPopular: true, badge: 'Most Popular' },
-    { title: 'Premium', description: 'Premium Package', originalPrice: 10999, discountedPrice: 1999, savingsPercentage: 82, features: ['Full 1-day workshop', 'Course materials and code examples', 'Certificate of completion', 'Welcome kit with STM32F4 resources', 'Lifetime access to workshop recordings', 'Email support for 6 months', 'One-on-one mentoring session (1 hour)', 'Additional advanced topics resources', 'Priority access to future workshops'], badge: 'Premium' },
-];
-
 const TESTIMONIALS: Testimonial[] = [
-    { name: 'Rahul Kumar', role: '3rd Year ECE Student, NIT Bangalore', quote: "Excellent workshop! The hands-on approach with STM32F4 was very practical. I learned more in one day than I expected. The trainer's expertise in embedded systems was evident. Highly recommended!" },
+    { name: 'Rahul Kumar', role: '3rd Year ECE Student, NIT Bangalore', quote: "Excellent workshop! The hands-on approach with STM32F4 was very practical. I learned more in the training than I expected. The trainer's expertise in embedded systems was evident. Highly recommended!" },
     { name: 'Priya Sharma', role: 'Firmware Developer, Tech Solutions India', quote: "Very comprehensive coverage of IoT protocols and cloud integration. The MQTT section was particularly valuable for my current project. Great course materials and supportive instructor." },
     { name: 'Arjun Patel', role: '2nd Year Electronics Hobbyist', quote: "I had minimal embedded systems knowledge before this workshop. The progression from C fundamentals to IoT was perfect for beginners. Certificate and lifetime access to recordings is a huge plus!" },
     { name: 'Sneha Desai', role: 'IoT Engineer, Smart Systems Ltd', quote: "The ARM Cortex-M4 architecture explanation was crystal clear. Finally understood the internals of my microcontroller! The project demos were inspiring and practical." },
@@ -137,10 +121,10 @@ const FAQ_ITEMS: FaqItem[] = [
     { q: "What should I bring to the workshop?", a: "Please bring a laptop with a USB port. We recommend Windows, Linux, or macOS. All software tools are free and we'll help with setup. No need to bring any hardware - we provide STM32F4 development boards." },
     { q: "Will I get a certificate after the workshop?", a: "Yes, all participants who complete the full workshop will receive a YoctoTutor Certificate of Completion. It adds value to your resume." },
     { q: "Is lunch/refreshments provided?", a: "Yes, complimentary lunch and refreshments are provided. Please mention any dietary restrictions while registering." },
-    { q: "Can I get lifetime access to the course materials?", a: "Yes, lifetime access to course materials and code examples is included in Standard and Premium packages. Early Bird package includes materials for 6 months." },
+    { q: "Can I get lifetime access to the course materials?", a: "Yes, lifetime access to course materials and code examples is included." },
     { q: "What is the batch size?", a: "We maintain small batch sizes (maximum 20 participants) to ensure quality hands-on experience and individual attention." },
     { q: "Are there group discounts?", a: "Yes, we offer group discounts for registrations of 5 or more participants. Please contact us for a custom quote." },
-    { q: "Will the workshop be recorded?", a: "Yes, workshop recordings are available. Standard and Premium packages include lifetime access, while Early Bird participants get 6 months access." },
+    { q: "Will the workshop be recorded?", a: "Yes, workshop recordings are available. Lifetime access is included." },
 ];
 
 const PREREQUISITES: Prerequisite[] = [
@@ -198,7 +182,7 @@ const Hero: React.FC = () => {
             <div className="flex justify-center md:justify-start flex-wrap gap-4 mb-10">
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full">
                 <i className="fas fa-clock text-[#ffa726]"></i>
-                <span>Duration: 1 Day</span>
+                <span>Duration: Custom</span>
               </div>
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full">
                 <i className="fas fa-laptop-code text-[#ffa726]"></i>
@@ -237,8 +221,8 @@ const About: React.FC = () => {
         
         <div className="grid lg:grid-cols-2 gap-12 items-start mb-12">
           <div className="space-y-4 text-gray-600 leading-8">
-            <p>Join our intensive 1-day workshop designed to take you from fundamentals to building real IoT applications with STM32F4 microcontrollers. This hands-on program combines theoretical knowledge with practical implementation, giving you the skills needed to excel in the embedded systems industry.</p>
-            <p>Throughout this workshop, you'll work with STM32F4 development boards, learn ARM Cortex-M4 architecture, master IoT protocols like MQTT, and integrate your projects with cloud platforms. By the end of the day, you'll have built multiple working projects and gained confidence to pursue a career in embedded IoT development.</p>
+            <p>Join our intensive workshop designed to take you from fundamentals to building real IoT applications with STM32F4 microcontrollers. This hands-on program combines theoretical knowledge with practical implementation, giving you the skills needed to excel in the embedded systems industry.</p>
+            <p>Throughout this workshop, you'll work with STM32F4 development boards, learn ARM Cortex-M4 architecture, master IoT protocols like MQTT, and integrate your projects with cloud platforms. By the end of the workshop, you'll have built multiple working projects and gained confidence to pursue a career in embedded IoT development.</p>
             <p>Whether you're a student looking to enhance your skills, a professional transitioning to embedded systems, or an enthusiast passionate about IoT, this workshop provides the perfect foundation. Our expert instructors bring years of industry experience and will guide you through every step of the learning journey.</p>
           </div>
           
@@ -447,81 +431,6 @@ const Benefits: React.FC = () => {
     );
 };
 
-const PricingCard: React.FC<{ tier: PricingTier }> = ({ tier }) => {
-    const handleScrollClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-        e.preventDefault();
-        const href = e.currentTarget.getAttribute('href');
-        if (!href) return;
-        
-        const targetElement = document.querySelector(href);
-        if (targetElement) {
-            const navbarHeight = document.querySelector('nav')?.offsetHeight || 80;
-            const elementPosition = (targetElement as HTMLElement).offsetTop;
-            const offsetPosition = elementPosition - navbarHeight;
-
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth',
-            });
-        }
-    };
-
-    return (
-        <div className={`bg-white border-2 rounded-2xl p-8 text-center transition-all duration-300 relative overflow-hidden ${tier.isPopular ? 'border-[#00acc1] shadow-2xl scale-105' : 'border-gray-200 hover:shadow-xl hover:-translate-y-2'}`}>
-            {tier.badge && (
-                <div className={`absolute top-5 -right-8 text-white text-xs font-bold px-8 py-1 transform rotate-45 ${tier.isPopular ? 'bg-[linear-gradient(135deg,_#1a237e_0%,_#0d47a1_50%,_#00acc1_100%)]' : 'bg-[linear-gradient(135deg,_#ff6f00_0%,_#ffa726_100%)]'}`}>
-                    {tier.badge}
-                </div>
-            )}
-            <h3 className="text-xl font-bold text-[#0d47a1] mb-2">{tier.title}</h3>
-            <p className="text-gray-500 text-sm mb-4">{tier.description}</p>
-            <p className="text-lg text-gray-400 line-through">₹{tier.originalPrice.toLocaleString()}</p>
-            <p className="text-5xl font-bold text-[#ff6f00] mb-4">
-                <span className="text-3xl align-super">₹</span>{tier.discountedPrice.toLocaleString()}
-            </p>
-            <div className={`p-4 rounded-xl mb-6 text-white ${tier.isPopular ? 'bg-[linear-gradient(135deg,_#ff6f00_0%,_#ffa726_100%)]' : 'bg-gradient-to-r from-green-500 to-green-400'}`}>
-                <p className="text-lg font-bold tracking-wider">SAVE {tier.savingsPercentage}%</p>
-                <p className="text-sm opacity-95">You Save ₹{(tier.originalPrice - tier.discountedPrice).toLocaleString()}</p>
-            </div>
-            <ul className="text-left space-y-4 mb-8">
-                {tier.features.map((feature, index) => (
-                    <li key={index} className="flex items-start gap-3 text-[#333333]">
-                        <i className="fas fa-check-circle text-[#00acc1] mt-1 flex-shrink-0"></i>
-                        <span>{feature}</span>
-                    </li>
-                ))}
-            </ul>
-            <a href="#contact" onClick={handleScrollClick} className="w-full inline-block text-white font-bold py-3 px-6 rounded-full bg-[linear-gradient(135deg,_#1a237e_0%,_#0d47a1_50%,_#00acc1_100%)] hover:shadow-md hover:-translate-y-0.5 transition-transform">
-                Register Now
-            </a>
-        </div>
-    );
-};
-const Pricing: React.FC = () => {
-    return (
-        <section id="pricing" className="py-20 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <SectionHeader 
-                    title={<span>Workshop Pricing <span className="animate-pulse">🔥</span></span>}
-                    subtitle="Choose the perfect package for your learning journey - Limited time discounts!"
-                />
-                <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto items-center">
-                    {PRICING_TIERS.map((tier, index) => (
-                        <PricingCard key={index} tier={tier} />
-                    ))}
-                </div>
-                 <div className="text-center mt-12 p-8 bg-[linear-gradient(135deg,_rgba(255,111,0,0.1)_0%,_rgba(0,172,193,0.1)_100%)] rounded-xl border-2 border-[#ff6f00] text-[#333333] max-w-4xl mx-auto">
-                    <p className="text-lg leading-relaxed">
-                        <strong className="text-[#ff6f00] text-xl">⏰ Limited Time Offer!</strong> Prices valid until December 31, 2025 or until slots are full. Register now to lock in your discounted rate!
-                        <br /><br />
-                        <span className="text-sm"><strong>Note:</strong> GST extra | Group discounts available | Hardware not included | All prices in INR</span>
-                    </p>
-                </div>
-            </div>
-        </section>
-    );
-};
-
 const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({ testimonial }) => {
     const initials = testimonial.name.split(' ').map(n => n[0]).join('');
     return (
@@ -683,7 +592,7 @@ const CtaBlock: React.FC = () => {
                         <div className="text-white text-center md:text-left">
                             <h2 className="text-4xl font-bold mb-4">Ready to Master STM32F4?</h2>
                             <p className="text-xl mb-8 opacity-95">
-                                Join our intensive 1-day workshop and gain hands-on experience with industry-standard embedded IoT development. Limited seats available!
+                                Join our intensive workshop and gain hands-on experience with industry-standard embedded IoT development. Limited seats available!
                             </p>
                             <a href="#contact" onClick={handleScrollClick} className="inline-block text-white font-bold text-lg py-4 px-12 rounded-full bg-[linear-gradient(135deg,_#ff6f00_0%,_#ffa726_100%)] shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all">
                                 Register Now <i className="fas fa-arrow-right ml-2"></i>
@@ -887,7 +796,7 @@ const Footer: React.FC = () => {
                     <div className="md:col-span-2 lg:col-span-1">
                         <h3 className="text-2xl font-bold mb-4 flex items-center justify-center gap-2 text-[#26c6da]"><i className="fas fa-microchip"></i>YoctoTutor</h3>
                         <p className="opacity-90 leading-relaxed">Empowering engineers with cutting-edge embedded systems and IoT training. Building the next generation of embedded systems professionals.</p>
-                        <div className="flex gap-4 mt-6 justify-center">
+                        <div className="flex gap-4 mt-6">
                             {socialLinks.map(link => (
                                 <a key={link.label} href={link.href} aria-label={link.label} className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center transition-all hover:bg-[#00acc1] hover:-translate-y-1">
                                     <i className={link.icon}></i>
@@ -920,13 +829,12 @@ const Stm32f4IotWorkshop: React.FC<NavProps> = (props) => {
         <Projects />
         <Benefits />
         <Prerequisites />
-        <Pricing />
         <Testimonials />
         <CtaBlock />
         <Faq />
         <Contact />
       </main>
-      <Footer />
+      <UnivFooter />
     </div>
   );
 };

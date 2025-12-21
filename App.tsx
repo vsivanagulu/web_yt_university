@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import IndustrialTrainings from './University/Industrial-Trainings/stm32f4-industry';
 import About from './About';
 import Contact from './Contact';
@@ -32,11 +32,31 @@ import University from './University/University';
 import FinalYearProject from './University/FinalYearProject';
 
 const App: React.FC = () => {
-  const [page, setPage] = useState<Page>('university');
+  // Helper to extract page from hash
+  const getPageFromHash = (): Page => {
+    const hash = window.location.hash.substring(1); // Remove '#'
+    // If hash is empty, default to 'university'
+    return hash ? (hash as Page) : 'university';
+  };
+
+  const [page, setPage] = useState<Page>(getPageFromHash());
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setPage(getPageFromHash());
+      window.scrollTo(0, 0);
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+    };
+  }, []);
   
   const navigate = (targetPage: Page) => {
-    window.scrollTo(0, 0);
-    setPage(targetPage);
+    // Updating the hash triggers the hashchange event, which updates the state
+    window.location.hash = targetPage;
   };
 
   const navProps: NavProps = {
@@ -131,6 +151,7 @@ const App: React.FC = () => {
     case 'final-year-project':
         return <FinalYearProject {...navProps} />;
     default:
+        // Fallback to University if the hash is invalid
         return <University {...navProps} />;
   }
 };

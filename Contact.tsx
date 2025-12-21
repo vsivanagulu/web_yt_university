@@ -1,3 +1,4 @@
+
 import React, { useState, FormEvent } from 'react';
 import { NavProps } from './types';
 import Navbar from './Navbar';
@@ -99,27 +100,31 @@ const Contact: React.FC<NavProps> = (props) => {
                                 <i className="fas fa-map-marker-alt text-2xl text-[#ff6f00] mt-1"></i>
                                 <div>
                                     <h3 className="font-bold text-lg text-[#0d47a1]">Our Office</h3>
-                                    <p className="text-gray-600">123 Tech Park, Electronics City<br/>Bangalore, Karnataka 560100</p>
+                                    <p className="text-gray-600">
+                                        3rd floor, Plot#14, F92J+HQG,<br/>
+                                        Rohini Layout Road, Behind Mehfil Restaurant,<br/>
+                                        Hyderabad, Telangana 500081
+                                    </p>
                                 </div>
                             </div>
                             <div className="flex items-start gap-4">
                                 <i className="fas fa-envelope text-2xl text-[#ff6f00] mt-1"></i>
                                 <div>
                                     <h3 className="font-bold text-lg text-[#0d47a1]">Email Us</h3>
-                                    <a href="mailto:siva.v@yoctotutor.com" className="text-gray-600 hover:text-[#00acc1] transition-colors">siva.v@yoctotutor.com</a>
+                                    <a href="mailto:info@yoctotutor.com" className="text-gray-600 hover:text-[#00acc1] transition-colors">info@yoctotutor.com</a>
                                 </div>
                             </div>
                              <div className="flex items-start gap-4">
                                 <i className="fas fa-phone-alt text-2xl text-[#ff6f00] mt-1"></i>
                                 <div>
                                     <h3 className="font-bold text-lg text-[#0d47a1]">Call Us</h3>
-                                    <p className="text-gray-600">+91 12345 67890</p>
+                                    <p className="text-gray-600">+91 99666 35319</p>
                                 </div>
                             </div>
                         </div>
                         <div className="mt-8 rounded-xl overflow-hidden shadow-md">
                             <iframe 
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.324835619946!2d77.6599728153669!3d12.88630799091104!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae6ca364177239%3A0x861314326543130!2sElectronics%20City!5e0!3m2!1sen!2sin!4v1669822362804!5m2!1sen!2sin" 
+                                src="https://maps.google.com/maps?q=3rd+floor+Plot%2314+F92J%2BHQG+Rohini+Layout+Road,+Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed" 
                                 width="100%" 
                                 height="250" 
                                 style={{ border: 0 }} 

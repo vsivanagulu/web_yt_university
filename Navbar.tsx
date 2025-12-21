@@ -1,17 +1,18 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavProps, Page } from './types';
 
-// New recursive types for multi-level navigation
+// Types for multi-level navigation
 interface NavMenuItem {
     label: string;
     page?: Page;
     action?: () => void;
     children?: NavMenuItem[];
+    description?: string; // Added for rich content in mega menu
 }
 
 interface NavItem extends NavMenuItem {
-    parentPage: Page;
+    parentPage: string; // Changed from Page to string to allow 'home' key
 }
 
 interface NavbarProps extends NavProps {
@@ -24,6 +25,7 @@ const Navbar: React.FC<NavbarProps> = (props) => {
         onNavigateToInternship, 
         onNavigateToAbout, onNavigateToContact,
         onNavigateToProducts,
+        onNavigateToBlogs,
         // Sub-item navigators
         onNavigateToOjtEmbeddedSystems, onNavigateToOjtEmbeddedLinux,
         onNavigateToIndustrialWorkshopDetails,
@@ -46,36 +48,22 @@ const Navbar: React.FC<NavbarProps> = (props) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
     const [openSubMenuL3, setOpenSubMenuL3] = useState<string | null>(null);
+    
+    // State for the desktop Mega Menu active tab
+    const [activeCategory, setActiveCategory] = useState<string>('IoT Workshops');
 
     const navItems: NavItem[] = [
+        { label: 'Home', parentPage: 'home', action: onNavigateToUniversity },
         {
             label: 'University',
             parentPage: 'university',
             children: [
-                { label: 'University Programs', page: 'university', action: onNavigateToUniversity },
-                { label: 'Final Year Projects', page: 'final-year-project', action: onNavigateToFinalYearProject },
-                {
-                    label: 'OJT',
-                    children: [
-                        { label: 'OJT Overview', page: 'ojt', action: onNavigateToOjt },
-                        { label: 'Embedded Systems', page: 'ojt-embedded-systems', action: onNavigateToOjtEmbeddedSystems },
-                        { label: 'Embedded Linux', page: 'ojt-embedded-linux', action: onNavigateToOjtEmbeddedLinux },
-                    ]
-                },
-                {
-                    label: 'Industrial Trainings',
-                    children: [
-                        { label: 'Industrial Overview', page: 'industrial-workshop', action: onNavigateToIndustrialWorkshop },
-                        { label: 'Advanced STM32F4', page: 'industrial-workshop-details', action: onNavigateToIndustrialWorkshopDetails },
-                        { label: 'Advanced RTOS', page: 'rtos-advanced-workshop', action: onNavigateToRtosAdvancedWorkshop },
-                        { label: 'Industrial Linux', page: 'linux-industrial-workshop', action: onNavigateToLinuxIndustrialWorkshop },
-                    ]
-                },
                 {
                     label: 'IoT Workshops',
+                    description: 'Hands-on workshops on Baremetal, RTOS, and Linux.',
                     children: [
                         {
-                            label: 'Baremetal',
+                            label: 'Baremetal Programming',
                             children: [
                                 { label: 'IoT with STM32F4', page: 'mcu-iot-workshop', action: onNavigateToMcuIotWorkshop },
                                 { label: 'IoT with QCC74x', page: 'qcc74x-iot-workshop', action: onNavigateToQcc74xWorkshop },
@@ -83,7 +71,7 @@ const Navbar: React.FC<NavbarProps> = (props) => {
                             ]
                         },
                         {
-                            label: 'RTOS',
+                            label: 'Real-Time OS (RTOS)',
                             children: [
                                 { label: 'RTOS with STM32F4', page: 'rtos-stm32f4-workshop', action: onNavigateToRtosStm32f4Workshop },
                                 { label: 'RTOS with QCC74x', page: 'rtos-qcc74x-workshop', action: onNavigateToRtosQcc74xWorkshop },
@@ -97,17 +85,31 @@ const Navbar: React.FC<NavbarProps> = (props) => {
                                 { label: 'Linux with STM32MP2', page: 'linux-stm32mp2-workshop', action: onNavigateToLinuxStm32mp2Workshop },
                                 { label: 'Linux with QRB5165', page: 'linux-qrb5165-workshop', action: onNavigateToLinuxQrb5165Workshop },
                             ]
-                        },
-                        {
-                            label: 'AI',
-                            children: [
-                                { label: 'AI with QRB5165', page: 'linux-qrb5165-workshop', action: onNavigateToLinuxQrb5165Workshop },
-                            ]
                         }
                     ]
                 },
                 {
+                    label: 'OJT Programs',
+                    description: '6-Month Intensive On-the-Job Training.',
+                    children: [
+                        { label: 'OJT Overview', page: 'ojt', action: onNavigateToOjt },
+                        { label: 'Embedded Systems OJT', page: 'ojt-embedded-systems', action: onNavigateToOjtEmbeddedSystems },
+                        { label: 'Embedded Linux OJT', page: 'ojt-embedded-linux', action: onNavigateToOjtEmbeddedLinux },
+                    ]
+                },
+                {
+                    label: 'Industrial Trainings',
+                    description: 'Advanced courses for professionals.',
+                    children: [
+                        { label: 'Industrial Overview', page: 'industrial-workshop', action: onNavigateToIndustrialWorkshop },
+                        { label: 'Advanced STM32F4', page: 'industrial-workshop-details', action: onNavigateToIndustrialWorkshopDetails },
+                        { label: 'Advanced RTOS', page: 'rtos-advanced-workshop', action: onNavigateToRtosAdvancedWorkshop },
+                        { label: 'Industrial Linux', page: 'linux-industrial-workshop', action: onNavigateToLinuxIndustrialWorkshop },
+                    ]
+                },
+                {
                     label: 'Internships',
+                    description: '1-Month Skill Building Internships.',
                     children: [
                         { label: 'Internships Overview', page: 'internship', action: onNavigateToInternship },
                         { label: 'ARM Cortex-M', page: 'arm-cortex-m-internship', action: onNavigateToArmCortexMInternship },
@@ -116,14 +118,26 @@ const Navbar: React.FC<NavbarProps> = (props) => {
                         { label: 'AIoT', page: 'aiot-internship', action: onNavigateToAiotInternship },
                         { label: 'Embedded AI', page: 'embedded-ai-internship', action: onNavigateToEmbeddedAiInternship },
                     ]
+                },
+                { 
+                    label: 'Academic Programs',
+                    description: 'Collaborations and Final Year Projects.',
+                    children: [
+                        { label: 'University Programs', page: 'university', action: onNavigateToUniversity },
+                        { label: 'Final Year Projects', page: 'final-year-project', action: onNavigateToFinalYearProject },
+                    ]
                 }
             ]
         },
+        { label: 'Blogs', parentPage: 'blogs', action: onNavigateToBlogs },
+        { label: 'About Us', parentPage: 'about', action: onNavigateToAbout },
+        { label: 'Contact', parentPage: 'contact', action: onNavigateToContact },
     ];
     
     const pageGroups: { [key: string]: Page[] } = {
+        home: ['university'],
         university: [
-            'university', 'final-year-project',
+            'final-year-project',
             'ojt', 'ojt-embedded-systems', 'ojt-embedded-linux',
             'industrial-workshop', 'industrial-workshop-details', 'rtos-advanced-workshop', 'linux-industrial-workshop',
             'mcu-iot-workshop', 'qcc74x-iot-workshop', 'frdm-mcxa344-iot-workshop', 'rtos-stm32f4-workshop', 'rtos-qcc74x-workshop', 'rtos-frdm-mcxa344-workshop', 'linux-imx6ull-workshop', 'linux-stm32mp2-workshop', 'linux-qrb5165-workshop',
@@ -135,98 +149,131 @@ const Navbar: React.FC<NavbarProps> = (props) => {
         contact: ['contact']
     };
 
+    // --- Render Content for Active Tab (Right Side) ---
+    const renderActiveContent = (categoryLabel: string, items: NavMenuItem[]) => {
+        const category = items.find(item => item.label === categoryLabel);
+        if (!category || !category.children) return null;
+
+        // Check if children are simple links or grouped (Level 4)
+        const hasGroups = category.children.some(child => child.children);
+
+        if (hasGroups) {
+            // Render Columns (e.g., IoT Workshops -> Baremetal, RTOS, Linux)
+            return (
+                <div className="grid grid-cols-3 gap-8">
+                    {category.children.map(group => (
+                        <div key={group.label} className="space-y-4">
+                            <h4 className="font-bold text-slate-800 text-lg border-b border-slate-100 pb-2 flex items-center gap-2">
+                                <span className="w-2 h-2 rounded-full bg-teal-500"></span>
+                                {group.label}
+                            </h4>
+                            <div className="flex flex-col space-y-2">
+                                {group.children?.map(link => (
+                                    <button
+                                        key={link.label}
+                                        onClick={link.action}
+                                        className="text-left text-sm text-slate-600 hover:text-indigo-700 hover:bg-slate-50 px-3 py-2 rounded-lg transition-all flex items-center gap-2 group/link"
+                                    >
+                                        <i className="fas fa-chevron-right text-[10px] text-slate-300 group-hover/link:text-indigo-500"></i>
+                                        {link.label}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            );
+        } else {
+            // Render Simple Grid (e.g., OJT, Internships)
+            return (
+                <div className="grid grid-cols-2 gap-6">
+                    {category.children.map(link => (
+                        <button
+                            key={link.label}
+                            onClick={link.action}
+                            className="text-left group/card p-4 rounded-xl border border-slate-100 hover:border-indigo-200 hover:bg-indigo-50/50 transition-all shadow-sm hover:shadow-md bg-white"
+                        >
+                            <div className="font-bold text-slate-800 group-hover/card:text-indigo-700 mb-1 flex justify-between items-center">
+                                {link.label}
+                                <i className="fas fa-arrow-right opacity-0 group-hover/card:opacity-100 text-indigo-500 transition-opacity transform -translate-x-2 group-hover/card:translate-x-0"></i>
+                            </div>
+                            <div className="text-xs text-slate-500">Click to view details</div>
+                        </button>
+                    ))}
+                </div>
+            );
+        }
+    };
+
     return (
-      <nav className="bg-white shadow-md sticky w-full top-0 z-50 border-b-3 border-[#00acc1]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav className="bg-white shadow-md sticky w-full top-0 z-50 border-b-2 border-indigo-500 font-sans">
+        <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 relative">
             {/* Logo */}
-            <a href="#" onClick={(e) => { e.preventDefault(); onNavigateToUniversity(); }} className="flex-shrink-0 flex items-center gap-2 text-[#0d47a1] font-bold text-2xl font-['Poppins']">
-              <i className="fas fa-microchip text-[#00acc1]"></i>
+            <a href="#" onClick={(e) => { e.preventDefault(); onNavigateToUniversity(); }} className="flex-shrink-0 flex items-center gap-2 text-indigo-800 font-bold text-2xl font-['Poppins']">
+              <i className="fas fa-microchip text-teal-500"></i>
               YoctoTutor
             </a>
             
-            {/* Desktop Menu */}
-            <div className="hidden md:flex absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
-              <div className="flex items-baseline space-x-4">
+            {/* Desktop Menu - Full Width Mega Menu */}
+            <div className="hidden md:flex flex-1 justify-center mx-4">
+              <div className="flex items-center space-x-8">
                 {navItems.map(item => {
                   const isCurrent = (pageGroups[item.parentPage] || []).includes(currentPage);
-                  const baseClasses = `px-3 py-2 rounded-md text-lg font-bold transition-colors whitespace-nowrap`;
-                  const activeClasses = `text-[#0d47a1]`;
-                  const inactiveClasses = `text-[#333333] hover:text-[#00acc1]`;
+                  const baseClasses = `px-4 py-2 rounded-full text-base font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-1`;
+                  const activeClasses = `text-indigo-700 bg-indigo-50`;
+                  const inactiveClasses = `text-slate-600 hover:text-teal-600 hover:bg-slate-50`;
                   
                   if (item.children) {
                     return (
-                      <div key={item.label} className="relative group">
-                        <button className={`${baseClasses} ${isCurrent ? activeClasses : inactiveClasses} flex items-center`}>
+                      <div key={item.label} className="group static"> 
+                        <button className={`${baseClasses} ${isCurrent ? activeClasses : inactiveClasses}`}>
                           {item.label}
-                          <i className="fas fa-chevron-down ml-2 text-xs"></i>
+                          <i className="fas fa-chevron-down text-xs transition-transform group-hover:rotate-180 opacity-60"></i>
                         </button>
-                        <div className="absolute left-0 mt-2 w-64 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                          <div className="py-1" role="menu" aria-orientation="vertical">
-                            {item.children.map(child => {
-                                if (child.children) { // This is an L2 item with an L3 menu
-                                    return (
-                                        <div key={child.label} className="relative group/l2">
-                                            <button className="flex justify-between items-center w-full text-left px-4 py-2 text-base text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">
-                                                <span>{child.label}</span>
-                                                <i className="fas fa-chevron-right text-xs"></i>
-                                            </button>
-                                            <div className="absolute left-full top-0 -mt-1 w-64 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover/l2:opacity-100 group-hover/l2:visible transition-all duration-300">
-                                                <div className="py-1">
-                                                    {child.children.map(grandchild => {
-                                                        if (grandchild.children) { // This is an L3 item with an L4 menu
-                                                            return (
-                                                                <div key={grandchild.label} className="relative group/l3">
-                                                                    <button className="flex justify-between items-center w-full text-left px-4 py-2 text-base text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">
-                                                                        <span>{grandchild.label}</span>
-                                                                        <i className="fas fa-chevron-right text-xs"></i>
-                                                                    </button>
-                                                                    <div className="absolute left-full top-0 -mt-1 w-64 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover/l3:opacity-100 group-hover/l3:visible transition-all duration-300">
-                                                                        <div className="py-1">
-                                                                            {grandchild.children.map(l4child => (
-                                                                                <button
-                                                                                    key={l4child.label}
-                                                                                    onClick={l4child.action}
-                                                                                    className="block w-full text-left px-4 py-2 text-base text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                                                                                    role="menuitem"
-                                                                                >
-                                                                                    {l4child.label}
-                                                                                </button>
-                                                                            ))}
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            )
-                                                        }
-                                                        return (
-                                                            <button
-                                                                key={grandchild.label}
-                                                                onClick={grandchild.action}
-                                                                className="block w-full text-left px-4 py-2 text-base text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                                                                role="menuitem"
-                                                            >
-                                                                {grandchild.label}
-                                                            </button>
-                                                        )
-                                                    })}
+                        
+                        {/* Full Width Dropdown Container */}
+                        <div className="absolute left-0 top-full w-full bg-white shadow-2xl border-t border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 origin-top z-50">
+                            {/* Mega Menu Layout: Left Sidebar + Right Content */}
+                            <div className="max-w-[1920px] mx-auto flex h-[500px]">
+                                {/* Left Sidebar (Level 2) */}
+                                <div className="w-1/4 bg-slate-50 border-r border-slate-200 py-6 pr-2">
+                                    <div className="flex flex-col gap-1 px-4">
+                                        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 pl-3">Categories</h3>
+                                        {item.children.map(child => (
+                                            <button
+                                                key={child.label}
+                                                onMouseEnter={() => setActiveCategory(child.label)}
+                                                className={`text-left px-4 py-4 rounded-xl transition-all duration-200 flex justify-between items-center group/item ${activeCategory === child.label ? 'bg-white shadow-md text-indigo-700 border border-indigo-100' : 'text-slate-600 hover:bg-white hover:text-indigo-600'}`}
+                                            >
+                                                <div className="flex flex-col">
+                                                    <span className="font-bold text-base">{child.label}</span>
+                                                    {child.description && <span className="text-[10px] text-slate-400 font-normal mt-1 hidden xl:block">{child.description}</span>}
                                                 </div>
-                                            </div>
+                                                <i className={`fas fa-chevron-right text-xs transition-transform ${activeCategory === child.label ? 'text-indigo-500 translate-x-1' : 'text-slate-300 opacity-0 group-hover/item:opacity-100'}`}></i>
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Right Content Area (Level 3+) */}
+                                <div className="w-3/4 p-10 bg-white overflow-y-auto">
+                                    <div className="h-full">
+                                        <div className="mb-8">
+                                            <h3 className="text-2xl font-bold text-slate-800 flex items-center gap-3">
+                                                {activeCategory}
+                                                <span className="h-px flex-grow bg-slate-100"></span>
+                                            </h3>
                                         </div>
-                                    );
-                                } else { // This is a regular L2 item
-                                    return (
-                                        <button
-                                            key={child.label}
-                                            onClick={child.action}
-                                            className="block w-full text-left px-4 py-2 text-base text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                                            role="menuitem"
-                                        >
-                                            {child.label}
-                                        </button>
-                                    );
-                                }
-                            })}
-                          </div>
+                                        {renderActiveContent(activeCategory, item.children)}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            {/* Bottom Strip */}
+                            <div className="bg-indigo-900 text-white py-2 text-center text-xs font-medium tracking-wide">
+                                Expert-led training for the next generation of embedded engineers.
+                            </div>
                         </div>
                       </div>
                     );
@@ -245,7 +292,7 @@ const Navbar: React.FC<NavbarProps> = (props) => {
             <div className="-mr-2 flex md:hidden">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="inline-flex items-center justify-center p-2 rounded-md text-[#0d47a1] hover:text-white hover:bg-[#0d47a1] focus:outline-none"
+                className="inline-flex items-center justify-center p-2 rounded-md text-indigo-700 hover:text-white hover:bg-indigo-700 focus:outline-none transition-colors"
                 aria-expanded={isMobileMenuOpen}
                 aria-controls="mobile-menu"
               >
@@ -261,7 +308,7 @@ const Navbar: React.FC<NavbarProps> = (props) => {
         </div>
 
         {/* Mobile Menu */}
-        <div className={`md:hidden ${isMobileMenuOpen ? 'block' : 'hidden'} absolute top-20 left-0 bg-white w-full h-[calc(100vh-80px)] shadow-lg overflow-y-auto`} id="mobile-menu">
+        <div className={`md:hidden ${isMobileMenuOpen ? 'block' : 'hidden'} absolute top-20 left-0 bg-white w-full h-[calc(100vh-80px)] shadow-lg overflow-y-auto z-50`} id="mobile-menu">
           <div className="px-2 pt-2 pb-8 space-y-1 sm:px-3">
             {navItems.map(item => {
               const isCurrent = (pageGroups[item.parentPage] || []).includes(currentPage);
@@ -273,14 +320,14 @@ const Navbar: React.FC<NavbarProps> = (props) => {
                     <button
                       onClick={() => {
                         setOpenSubMenu(openSubMenu === item.label ? null : item.label);
-                        setOpenSubMenuL3(null); // Close L3 menu when toggling L2
+                        setOpenSubMenuL3(null);
                       }}
-                      className={`w-full flex justify-between items-center px-3 py-2 rounded-md text-xl font-bold ${isCurrent ? 'text-[#0d47a1]' : 'text-[#333333] hover:text-[#00acc1]'}`}
+                      className={`w-full flex justify-between items-center px-3 py-3 rounded-md text-lg font-bold ${isCurrent ? 'text-indigo-700 bg-indigo-50' : 'text-slate-700 hover:text-teal-600 hover:bg-slate-50'}`}
                     >
                       <span>{item.label}</span>
                       <i className={`fas fa-chevron-down text-sm transition-transform ${isSubMenuOpen ? 'rotate-180' : ''}`}></i>
                     </button>
-                    <div className={`pl-4 overflow-hidden transition-all duration-300 ${isSubMenuOpen ? 'max-h-[1000px]' : 'max-h-0'}`}>
+                    <div className={`pl-4 overflow-hidden transition-all duration-300 ${isSubMenuOpen ? 'max-h-[2000px]' : 'max-h-0'}`}>
                       {item.children.map(child => {
                           if (child.children) {
                             const isSubMenuL3Open = openSubMenuL3 === child.label;
@@ -288,7 +335,7 @@ const Navbar: React.FC<NavbarProps> = (props) => {
                                 <div key={child.label}>
                                     <button
                                         onClick={() => setOpenSubMenuL3(openSubMenuL3 === child.label ? null : child.label)}
-                                        className="w-full flex justify-between items-center px-3 py-2 rounded-md text-xl font-medium text-gray-700 hover:bg-gray-100"
+                                        className="w-full flex justify-between items-center px-3 py-3 rounded-md text-base font-semibold text-slate-700 hover:bg-slate-50 border-l-2 border-transparent hover:border-teal-500"
                                     >
                                         <span>{child.label}</span>
                                         <i className={`fas fa-chevron-down text-xs transition-transform ${isSubMenuL3Open ? 'rotate-180' : ''}`}></i>
@@ -297,8 +344,8 @@ const Navbar: React.FC<NavbarProps> = (props) => {
                                         {child.children.map(grandchild => {
                                              if (grandchild.children) {
                                                 return (
-                                                    <div key={grandchild.label} className="pl-4">
-                                                        <p className="px-3 py-2 text-lg font-semibold text-gray-500">{grandchild.label}</p>
+                                                    <div key={grandchild.label} className="pl-4 border-l border-slate-100 ml-2 mb-2">
+                                                        <p className="px-3 py-2 text-xs font-bold text-slate-400 uppercase tracking-wide">{grandchild.label}</p>
                                                         {grandchild.children.map(l4child => (
                                                              <button
                                                                 key={l4child.label}
@@ -308,7 +355,7 @@ const Navbar: React.FC<NavbarProps> = (props) => {
                                                                     setOpenSubMenu(null);
                                                                     setOpenSubMenuL3(null);
                                                                 }}
-                                                                className="block px-3 py-2 rounded-md text-lg font-medium text-gray-600 hover:bg-gray-100 w-full text-left"
+                                                                className="block px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 w-full text-left"
                                                             >
                                                                 {l4child.label}
                                                             </button>
@@ -325,7 +372,7 @@ const Navbar: React.FC<NavbarProps> = (props) => {
                                                         setOpenSubMenu(null);
                                                         setOpenSubMenuL3(null);
                                                     }}
-                                                    className="block px-3 py-2 rounded-md text-lg font-medium text-gray-600 hover:bg-gray-100 w-full text-left"
+                                                    className="block px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 w-full text-left"
                                                 >
                                                     {grandchild.label}
                                                 </button>
@@ -343,7 +390,7 @@ const Navbar: React.FC<NavbarProps> = (props) => {
                                         setIsMobileMenuOpen(false);
                                         setOpenSubMenu(null);
                                     }}
-                                    className="block px-3 py-2 rounded-md text-xl font-medium text-gray-700 hover:bg-gray-100 w-full text-left"
+                                    className="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 w-full text-left"
                                 >
                                     {child.label}
                                 </button>
@@ -362,7 +409,7 @@ const Navbar: React.FC<NavbarProps> = (props) => {
                       setIsMobileMenuOpen(false);
                       setOpenSubMenu(null);
                     }}
-                    className={`block w-full text-left px-3 py-2 rounded-md text-xl font-bold ${isCurrent ? 'text-[#0d47a1]' : 'text-[#333333] hover:text-[#00acc1]'}`}
+                    className={`block w-full text-left px-3 py-3 rounded-md text-lg font-bold ${isCurrent ? 'text-indigo-700 bg-indigo-50' : 'text-slate-700 hover:text-teal-600 hover:bg-slate-50'}`}
                   >
                     {item.label}
                   </button>
