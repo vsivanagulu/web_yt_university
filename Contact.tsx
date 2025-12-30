@@ -3,6 +3,7 @@ import React, { useState, FormEvent } from 'react';
 import { NavProps } from './types';
 import Navbar from './Navbar';
 import UnivFooter from './University/UnivFooter';
+import './Contact.css';
 
 const FormField: React.FC<{ label: string; name: string; type?: string; value: string; onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void; error?: string; required?: boolean, isTextArea?: boolean }> = ({ label, name, type = 'text', value, onChange, error, required, isTextArea }) => (
     <div>
@@ -37,11 +38,11 @@ const Contact: React.FC<NavProps> = (props) => {
     const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
     const [errors, setErrors] = useState({ name: '', email: '', subject: '', message: '' });
     const [isSubmitted, setIsSubmitted] = useState(false);
-    
+
     const validate = () => {
         let tempErrors = { name: '', email: '', subject: '', message: '' };
         let isValid = true;
-        
+
         if (!formData.name) {
             isValid = false;
             tempErrors.name = 'Please enter your name';
@@ -50,7 +51,7 @@ const Contact: React.FC<NavProps> = (props) => {
             isValid = false;
             tempErrors.email = 'Please enter a valid email';
         }
-         if (!formData.subject) {
+        if (!formData.subject) {
             isValid = false;
             tempErrors.subject = 'Please enter a subject';
         }
@@ -90,7 +91,7 @@ const Contact: React.FC<NavProps> = (props) => {
                     <p className="text-xl md:text-2xl opacity-90 mt-4 max-w-3xl mx-auto">We'd love to hear from you. Reach out with any questions, partnership proposals, or workshop inquiries.</p>
                 </div>
             </section>
-            
+
             {/* Main Content */}
             <main className="py-20 bg-[#f5f5f5] flex-grow">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
@@ -102,8 +103,8 @@ const Contact: React.FC<NavProps> = (props) => {
                                 <div>
                                     <h3 className="font-bold text-lg text-[#0d47a1]">Our Office</h3>
                                     <p className="text-gray-600">
-                                        3rd floor, Plot#14, F92J+HQG,<br/>
-                                        Rohini Layout Road, Behind Mehfil Restaurant,<br/>
+                                        3rd floor, Plot#14, F92J+HQG,<br />
+                                        Rohini Layout Road, Behind Mehfil Restaurant,<br />
                                         Hyderabad, Telangana 500081
                                     </p>
                                 </div>
@@ -115,7 +116,7 @@ const Contact: React.FC<NavProps> = (props) => {
                                     <a href="mailto:info@yoctotutor.com" className="text-gray-600 hover:text-[#00acc1] transition-colors">info@yoctotutor.com</a>
                                 </div>
                             </div>
-                             <div className="flex items-start gap-4">
+                            <div className="flex items-start gap-4">
                                 <i className="fas fa-phone-alt text-2xl text-[#ff6f00] mt-1"></i>
                                 <div>
                                     <h3 className="font-bold text-lg text-[#0d47a1]">Call Us</h3>
@@ -124,13 +125,13 @@ const Contact: React.FC<NavProps> = (props) => {
                             </div>
                         </div>
                         <div className="mt-8 rounded-xl overflow-hidden shadow-md">
-                            <iframe 
-                                src="https://maps.google.com/maps?q=3rd+floor+Plot%2314+F92J%2BHQG+Rohini+Layout+Road,+Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed" 
-                                width="100%" 
-                                height="250" 
-                                style={{ border: 0 }} 
-                                allowFullScreen={false} 
-                                loading="lazy" 
+                            <iframe
+                                src="https://maps.google.com/maps?q=3rd+floor+Plot%2314+F92J%2BHQG+Rohini+Layout+Road,+Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                                width="100%"
+                                height="250"
+                                className="contact-map-iframe"
+                                allowFullScreen={false}
+                                loading="lazy"
                                 referrerPolicy="no-referrer-when-downgrade"
                                 title="Office Location"
                             ></iframe>
@@ -138,8 +139,8 @@ const Contact: React.FC<NavProps> = (props) => {
                     </div>
                     <form onSubmit={handleSubmit} noValidate className="bg-white p-8 rounded-2xl shadow-lg">
                         <h2 className="text-3xl font-bold text-[#1a237e] mb-6">Send Us a Message</h2>
-                         {isSubmitted && (
-                             <div className="mb-4 bg-green-100 border-l-4 border-green-500 text-green-700 p-4" role="alert">
+                        {isSubmitted && (
+                            <div className="mb-4 bg-green-100 border-l-4 border-green-500 text-green-700 p-4" role="alert">
                                 <p className="font-bold">Message Sent!</p>
                                 <p>Thank you for reaching out. We'll get back to you shortly.</p>
                             </div>
@@ -156,7 +157,7 @@ const Contact: React.FC<NavProps> = (props) => {
                     </form>
                 </div>
             </main>
-            
+
             <UnivFooter />
         </div>
     );

@@ -3,6 +3,7 @@ import { NavProps } from '../types';
 import Navbar from '../Navbar';
 import TrainingsClients from './TrainingsClients';
 import UnivFooter from './UnivFooter';
+import './University.css';
 
 // --- Consolidated Category Card Component ---
 const WorkshopCategoryCard: React.FC<{
@@ -73,7 +74,7 @@ const OjtCard: React.FC<{
     </div>
 );
 
-const SectionHeader: React.FC<{title: string; subtitle: string}> = ({ title, subtitle }) => (
+const SectionHeader: React.FC<{ title: string; subtitle: string }> = ({ title, subtitle }) => (
     <div className="text-center mb-12">
         <h2 className="text-4xl font-bold text-slate-900 mb-4 relative inline-block">
             {title}
@@ -83,7 +84,7 @@ const SectionHeader: React.FC<{title: string; subtitle: string}> = ({ title, sub
     </div>
 );
 
-const CollaborationCard: React.FC<{icon: string; title: string; description: string}> = ({ icon, title, description }) => (
+const CollaborationCard: React.FC<{ icon: string; title: string; description: string }> = ({ icon, title, description }) => (
     <div className="bg-white p-8 rounded-2xl shadow-lg text-center border-b-4 border-teal-500 hover:-translate-y-2 transition-transform duration-300">
         <div className="w-20 h-20 bg-gradient-to-br from-indigo-800 to-teal-600 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl text-white shadow-md">
             <i className={icon}></i>
@@ -222,19 +223,19 @@ const WhatWeDo: React.FC = () => {
         <section id="what-we-do" className="py-16 sm:py-20 bg-slate-50 relative">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionHeader title="What We Do" subtitle="Comprehensive solutions for embedded systems education and career development." />
-                
+
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {services.map((service, index) => (
                         <div key={index} className="group bg-white rounded-2xl p-8 shadow-lg border border-slate-100 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 relative overflow-hidden flex flex-col">
-                             <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-br ${service.colorClass} opacity-10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110`}></div>
-                            
+                            <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-br ${service.colorClass} opacity-10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110`}></div>
+
                             <div className={`w-14 h-14 bg-gradient-to-br ${service.colorClass} rounded-xl flex items-center justify-center text-white text-2xl mb-6 shadow-md group-hover:rotate-6 transition-transform`}>
                                 <i className={service.icon}></i>
                             </div>
-                            
+
                             <h3 className="text-xl font-bold text-slate-800 mb-3">{service.title}</h3>
                             <p className="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">{service.description}</p>
-                            
+
                             {service.items && (
                                 <ul className="space-y-2 pt-4 border-t border-slate-100">
                                     {service.items.map((item, i) => (
@@ -266,9 +267,9 @@ const FeatureCard: React.FC<{ icon: string; title: string; description: string; 
 );
 
 const University: React.FC<NavProps> = (props) => {
-    const { 
+    const {
         onNavigateToIndustrialWorkshopDetails,
-        onNavigateToMcuIotWorkshop, 
+        onNavigateToMcuIotWorkshop,
         onNavigateToQcc74xWorkshop,
         onNavigateToFrdmMcxa344Workshop,
         onNavigateToRtosStm32f4Workshop,
@@ -347,21 +348,21 @@ const University: React.FC<NavProps> = (props) => {
         { icon: 'fas fa-hands-helping', title: 'Hands-On From Day One', description: 'Learn by doing with real hardware, building projects that solidify your understanding.' },
         { icon: 'fas fa-rocket', title: 'Career-Focused', description: 'We don\'t just teach tech; we prepare you for a successful career in embedded systems.' },
     ];
-    
+
     return (
         <div className="bg-white text-slate-800 leading-relaxed font-sans">
             <Navbar {...props} currentPage="university" />
 
             {/* Hero Section */}
             <section id="home" className="bg-gradient-to-br from-indigo-900 via-blue-900 to-teal-800 text-white py-20 sm:py-24 lg:py-32 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20320%22%3E%3Cpath%20fill%3D%22rgba(255%2C255%2C255%2C0.05)%22%20d%3D%22M0%2C96L48%2C112C96%2C128%2C192%2C160%2C288%2C160C384%2C160%2C480%2C128%2C576%2C128C672%2C128%2C768%2C160%2C864%2C165.3C960%2C171%2C1056%2C149%2C1152%2C133.3C1248%2C117%2C1344%2C107%2C1392%2C101.3L1440%2C96L1440%2C320L1392%2C320C1344%2C320%2C1248%2C320%2C1152%2C320C1056%2C320%2C960%2C320%2C864%2C320C768%2C320%2C672%2C320%2C576%2C320C480%2C320%2C384%2C320%2C288%2C320C192%2C320%2C96%2C320%2C48%2C320L0%2C320Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E')] bg-cover bg-bottom opacity-20"></div>
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(20,184,166,0.2),_transparent_50%)]"></div>
+                <div className="absolute inset-0 hero-bg bg-cover bg-bottom opacity-20"></div>
+                <div className="absolute inset-0 hero-gradient"></div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
                     <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 tracking-tight">Empowering <span className="text-teal-400">Embedded</span> Engineers</h1>
                     <p className="text-lg sm:text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto mb-10 leading-relaxed">
                         YoctoTutor provides hands-on, industry-relevant training to help you master cutting-edge embedded systems and IoT technologies.
                     </p>
-                    <a 
+                    <a
                         href="#workshops"
                         onClick={(e) => {
                             e.preventDefault();
@@ -412,9 +413,9 @@ const University: React.FC<NavProps> = (props) => {
             {/* Academic Partnerships Section - White */}
             <section id="partnerships" className="py-16 sm:py-20 bg-white border-t border-slate-100">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-                    <SectionHeader 
-                        title="University & Academic Partnerships" 
-                        subtitle="Collaborate with YoctoTutor to bring industry-relevant embedded systems training to your campus." 
+                    <SectionHeader
+                        title="University & Academic Partnerships"
+                        subtitle="Collaborate with YoctoTutor to bring industry-relevant embedded systems training to your campus."
                     />
 
                     {/* Collaboration Models */}
@@ -427,16 +428,16 @@ const University: React.FC<NavProps> = (props) => {
                             <CollaborationCard icon="fas fa-microphone-alt" title="Guest Lectures & Seminars" description="Engaging talks on specialized topics and career opportunities in the embedded systems domain." />
                         </div>
                     </div>
-                    
+
                     {/* Why Partner & CTA - Side by Side */}
                     <div className="grid lg:grid-cols-2 gap-8 items-stretch">
-                         {/* Why Partner With Us */}
+                        {/* Why Partner With Us */}
                         <div className="bg-slate-50 p-10 rounded-2xl shadow-md border border-slate-100 h-full flex flex-col">
-                             <div className="text-center mb-6">
+                            <div className="text-center mb-6">
                                 <i className="fas fa-handshake text-6xl text-indigo-300"></i>
                             </div>
-                             <h2 className="text-2xl font-bold text-slate-800 mb-6 text-center">Why Partner with YoctoTutor?</h2>
-                             <ul className="space-y-4 flex-grow">
+                            <h2 className="text-2xl font-bold text-slate-800 mb-6 text-center">Why Partner with YoctoTutor?</h2>
+                            <ul className="space-y-4 flex-grow">
                                 <li className="flex items-start gap-3"><i className="fas fa-check-circle text-teal-500 mt-1 shrink-0"></i><span className="text-slate-700"><strong>Industry-Standard Curriculum:</strong> Aligned with what top product companies are looking for.</span></li>
                                 <li className="flex items-start gap-3"><i className="fas fa-check-circle text-teal-500 mt-1 shrink-0"></i><span className="text-slate-700"><strong>Hands-On Approach:</strong> Learning by doing with real hardware, not just simulation.</span></li>
                                 <li className="flex items-start gap-3"><i className="fas fa-check-circle text-teal-500 mt-1 shrink-0"></i><span className="text-slate-700"><strong>Expert Instructors:</strong> Training delivered by seasoned industry professionals.</span></li>
@@ -444,7 +445,7 @@ const University: React.FC<NavProps> = (props) => {
                             </ul>
                         </div>
 
-                         {/* CTA Section */}
+                        {/* CTA Section */}
                         <div className="bg-gradient-to-br from-cyan-100 to-blue-200 p-10 rounded-2xl shadow-md text-center flex flex-col justify-center h-full">
                             <h2 className="text-3xl md:text-4xl font-bold text-indigo-900 mb-6">
                                 Let's Collaborate
@@ -462,14 +463,14 @@ const University: React.FC<NavProps> = (props) => {
                     </div>
                 </div>
             </section>
-            
+
             {/* Workshops Section - Slate-50 */}
             <section id="workshops" className="py-16 sm:py-20 bg-slate-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <SectionHeader title="Our Workshops & Programs" subtitle="We offer specialized training for every skill level, from IoT fundamentals to advanced industrial control." />
-                    
+
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        
+
                         {/* IOT using Baremetal */}
                         <WorkshopCategoryCard
                             title="IOT using Baremetal"
@@ -504,11 +505,11 @@ const University: React.FC<NavProps> = (props) => {
             {/* Industrial Training Section - White */}
             <section id="industrial" className="py-16 sm:py-20 bg-white border-t border-slate-100">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <SectionHeader 
-                        title="Industrial Training Programs" 
-                        subtitle="Specialized, advanced courses designed for professionals building mission-critical systems." 
+                    <SectionHeader
+                        title="Industrial Training Programs"
+                        subtitle="Specialized, advanced courses designed for professionals building mission-critical systems."
                     />
-                    
+
                     <div className="max-w-xl mx-auto">
                         <WorkshopCategoryCard
                             title="Industrial Tracks"
@@ -524,11 +525,11 @@ const University: React.FC<NavProps> = (props) => {
             {/* Internship Section - Slate-50 */}
             <section id="internships" className="py-16 sm:py-20 bg-slate-50">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <SectionHeader 
-                        title="Internship Programs" 
-                        subtitle="Gain real-world experience and launch your career with our 1-month, industry-focused internship tracks. Select a specialization below." 
+                    <SectionHeader
+                        title="Internship Programs"
+                        subtitle="Gain real-world experience and launch your career with our 1-month, industry-focused internship tracks. Select a specialization below."
                     />
-                    
+
                     {/* Consolidated Internship Block */}
                     <div className="max-w-xl mx-auto">
                         <WorkshopCategoryCard
@@ -541,13 +542,13 @@ const University: React.FC<NavProps> = (props) => {
                     </div>
                 </div>
             </section>
-            
+
             {/* OJT Section - White */}
             <section id="ojt" className="py-16 sm:py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <SectionHeader 
-                        title="On-the-Job Training (OJT)" 
-                        subtitle="Our 6-month intensive programs are designed to transform you into a job-ready, industry-level embedded engineer." 
+                    <SectionHeader
+                        title="On-the-Job Training (OJT)"
+                        subtitle="Our 6-month intensive programs are designed to transform you into a job-ready, industry-level embedded engineer."
                     />
                     <div className="max-w-5xl mx-auto space-y-8">
                         {ojtPrograms.map((program, i) => <OjtCard key={i} {...program} />)}
@@ -575,7 +576,7 @@ const University: React.FC<NavProps> = (props) => {
                     </button>
                 </div>
             </section>
-            
+
             {/* Testimonials Section - White */}
             <UniversityTestimonials />
 
